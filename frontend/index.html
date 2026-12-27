@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Twiggy Genie | AI Food Assistant</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <span class="brand-icon">🍃</span>
+                <h2>Twiggy Genie</h2>
+            </div>
+
+            <div class="user-section">
+                <h3>Your Food Profile</h3>
+
+                <label for="diet">Diet Preference</label>
+                <select id="diet">
+                    <option value="veg">Vegetarian</option>
+                    <option value="jain">Jain</option>
+                    <option value="eggetarian">Eggetarian</option>
+                    <option value="nonveg">Non-Vegetarian</option>
+                </select>
+
+                <label for="city">City</label>
+                <input
+                    type="text"
+                    id="city"
+                    placeholder="Enter your city"
+                    value="Bengaluru"
+                >
+
+                <label for="budget">Budget (₹)</label>
+                <input
+                    type="number"
+                    id="budget"
+                    value="500"
+                    min="1"
+                >
+
+                <button id="start-session-btn">
+                    Start Session
+                </button>
+            </div>
+
+            <div class="sidebar-footer">
+                <span>Powered by AI</span>
+                <p>Twiggy Genie © 2026</p>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Chat Area -->
+        <main class="main-content">
+
+            <header class="chat-header">
+                <div>
+                    <h1>AI Food Assistant</h1>
+                    <p>Your personal food ordering companion</p>
+                </div>
+
+                <div class="connection-status" id="connection-status">
+                    <span class="status-dot"></span>
+                    <span id="status-text">Not connected</span>
+                </div>
+            </header>
+
+
+            <!-- Messages -->
+            <section class="chat-messages" id="chat-messages">
+
+                <div class="message assistant-message">
+                    <div class="avatar">🍃</div>
+
+                    <div class="message-content">
+                        <p>
+                            Hey! Welcome to Twiggy Genie.
+                            What would you like to eat today?
+                        </p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- Chat Input -->
+            <footer class="chat-input-area">
+
+                <form id="chat-form">
+
+                    <input
+                        type="text"
+                        id="message-input"
+                        placeholder="Ask me to find delicious food..."
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" id="send-btn">
+                        Send
+                    </button>
+
+                </form>
+
+                <p class="input-hint">
+                    Twiggy Genie can search restaurants,
+                    manage your cart and place orders.
+                </p>
+
+            </footer>
+
+        </main>
+
+
+        <!-- Cart Panel -->
+        <aside class="cart-panel">
+
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <span id="cart-count">0 items</span>
+            </div>
+
+            <div id="cart-items" class="cart-items">
+
+                <div class="empty-cart">
+                    <span>🛒</span>
+                    <p>Your cart is empty</p>
+                    <small>Ask Genie to add something delicious!</small>
+                </div>
+
+            </div>
+
+            <div class="cart-summary">
+
+                <div class="total-row">
+                    <span>Total</span>
+                    <strong id="cart-total">₹0.00</strong>
+                </div>
+
+                <p class="cart-note">
+                    Review your order with Genie before confirming.
+                </p>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+
+    <script src="{% static 'app.js' %}"></script>
+
+</body>
+</html>
